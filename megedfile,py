@@ -1,0 +1,21 @@
+# File names
+file1 = "file1.txt"
+file2 = "file2.txt"
+merged_file = "merged.txt"
+# Step 1: Merge the files
+with open(merged_file, "w", encoding="utf-8") as outfile:
+    with open(file1, "r", encoding="utf-8") as infile1:
+        outfile.write(infile1.read())
+        outfile.write("\n")  # Optional newline
+    with open(file2, "r", encoding="utf-8") as infile2:
+        outfile.write(infile2.read())
+print("Files merged into 'merged.txt' successfully!")
+# Step 2: Count lines, words, and characters
+with open(merged_file, "r", encoding="utf-8") as f:
+    content = f.read()
+line_count = content.count("\n") + 1  # Lines
+word_count = len(content.split())     # Words
+char_count = len(content)             # Characters
+print(f"Lines: {line_count}")
+print(f"Words: {word_count}")
+print(f"Characters: {char_count}")
